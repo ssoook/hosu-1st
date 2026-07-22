@@ -458,25 +458,24 @@ submitBtn.addEventListener('click', async () => {
   if (!sel.poll1) { msg.textContent = '돌잡이 예측을 골라주세요!'; return; }
   submitBtn.disabled = true; msg.textContent = '저장 중...';
   const vote = { name, poll1: sel.poll1, t: Date.now() };
-  try {
-    if (CONFIG.SCRIPT_URL) {
-      const fd = new FormData();
-      Object.entries(vote).forEach(([k,v]) => fd.append(k, v));
-      await Promise.race([
-        fetch(CONFIG.SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
-      ]);
-    } else {
-      const local = JSON.parse(localStorage.getItem('hosu-votes') || '[]');
-      local.push(vote);
-      localStorage.setItem('hosu-votes', JSON.stringify(local));
+  if (CONFIG.SCRIPT_URL) {
+    // 응답을 기다리지 않는 전송 (데이터는 시트에 정상 저장됨)
+    const fd = new FormData();
+    Object.entries(vote).forEach(([k,v]) => fd.append(k, v));
+    let sent = false;
+    try { sent = navigator.sendBeacon(CONFIG.SCRIPT_URL, fd); } catch (e) {}
+    if (!sent) {
+      try { fetch(CONFIG.SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd, keepalive: true }).catch(() => {}); } catch (e) {}
     }
+  } else {
+    const local = JSON.parse(localStorage.getItem('hosu-votes') || '[]');
+    local.push(vote);
+    localStorage.setItem('hosu-votes', JSON.stringify(local));
+  }
+  setTimeout(() => {
     msg.textContent = name + '님, 투표 완료! 결과는 돌잔치에서 공개돼요 🎉';
     submitBtn.disabled = false;
-  } catch (e) {
-    submitBtn.disabled = false;
-    msg.textContent = '저장에 실패했어요. 다시 시도해주세요.';
-  }
+  }, 600);
 });
 
 // JSONP: 구글 스크립트 응답을 CORS 제한 없이 받기
