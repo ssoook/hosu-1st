@@ -506,7 +506,13 @@ document.getElementById('show-results').addEventListener('click', async () => {
   let votes = [];
   try {
     if (CONFIG.SCRIPT_URL) {
-      votes = (await jsonp(CONFIG.SCRIPT_URL + '?action=results')).votes || [];
+      const url = CONFIG.SCRIPT_URL + '?action=results';
+      try {
+        const r = await fetch(url);            // 1차: 일반 방식
+        votes = (await r.json()).votes || [];
+      } catch (e1) {
+        votes = (await jsonp(url)).votes || []; // 2차: CORS 우회 방식
+      }
     } else {
       votes = JSON.parse(localStorage.getItem('hosu-votes') || '[]');
     }
