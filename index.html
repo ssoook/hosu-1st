@@ -466,7 +466,10 @@ submitBtn.addEventListener('click', async () => {
     if (CONFIG.SCRIPT_URL) {
       const fd = new FormData();
       Object.entries(vote).forEach(([k,v]) => fd.append(k, v));
-      await fetch(CONFIG.SCRIPT_URL, { method: 'POST', body: fd });
+      await Promise.race([
+        fetch(CONFIG.SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
+      ]);
     } else {
       const local = JSON.parse(localStorage.getItem('hosu-votes') || '[]');
       local.push(vote);
@@ -480,6 +483,20 @@ submitBtn.addEventListener('click', async () => {
   }
 });
 
+// JSONP: 구글 스크립트 응답을 CORS 제한 없이 받기
+function jsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cb = 'hosuCb' + Date.now();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 10000);
+    function cleanup(){ clearTimeout(timer); delete window[cb]; s.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('load fail')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.body.appendChild(s);
+  });
+}
+
 document.getElementById('show-results').addEventListener('click', async () => {
   const pw = prompt('비밀번호를 입력하세요');
   if (pw !== CONFIG.RESULT_PASSWORD) { if (pw !== null) alert('비밀번호가 틀렸습니다.'); return; }
@@ -489,12 +506,11 @@ document.getElementById('show-results').addEventListener('click', async () => {
   let votes = [];
   try {
     if (CONFIG.SCRIPT_URL) {
-      const r = await fetch(CONFIG.SCRIPT_URL + '?action=results');
-      votes = (await r.json()).votes || [];
+      votes = (await jsonp(CONFIG.SCRIPT_URL + '?action=results')).votes || [];
     } else {
       votes = JSON.parse(localStorage.getItem('hosu-votes') || '[]');
     }
-  } catch (e) { box.innerHTML = '<div class="demo-note">결과를 불러오지 못했어요.</div>'; return; }
+  } catch (e) { box.innerHTML = '<div class="demo-note">결과를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>'; return; }
 
   const polls = [
     { key: 'poll1', title: '🎯 돌잡이 예측 (' + votes.length + '명 참여)' }
