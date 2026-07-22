@@ -452,10 +452,6 @@ let sel = { poll1: null };
 
 const msg = document.getElementById('vote-msg');
 const submitBtn = document.getElementById('submit-vote');
-if (localStorage.getItem('hosu-voted')) {
-  submitBtn.disabled = true;
-  msg.textContent = '이미 투표해주셨어요. 감사합니다! 💙';
-}
 submitBtn.addEventListener('click', async () => {
   const name = document.getElementById('voter-name').value.trim();
   if (!name) { msg.textContent = '성함을 입력해주세요!'; return; }
@@ -475,8 +471,8 @@ submitBtn.addEventListener('click', async () => {
       local.push(vote);
       localStorage.setItem('hosu-votes', JSON.stringify(local));
     }
-    localStorage.setItem('hosu-voted', '1');
     msg.textContent = name + '님, 투표 완료! 결과는 돌잔치에서 공개돼요 🎉';
+    submitBtn.disabled = false;
   } catch (e) {
     submitBtn.disabled = false;
     msg.textContent = '저장에 실패했어요. 다시 시도해주세요.';
