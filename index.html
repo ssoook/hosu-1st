@@ -6,6 +6,8 @@
 <title>한호수 첫 번째 생일에 초대합니다</title>
 <meta property="og:title" content="한호수 돌잔치에 초대합니다 🎂">
 <meta property="og:description" content="호수의 첫 번째 생일을 함께 축하해주세요">
+<meta property="og:image" content="https://ssoook.github.io/hosu-1st/5.jpg">
+<meta property="og:url" content="https://ssoook.github.io/hosu-1st/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +57,7 @@
   }
   .pill {
     display: inline-block; border: 2.5px solid var(--ink); border-radius: 999px;
-    padding: 5px 16px; font-weight: 700; font-size: 14px; background: #fff;
+    padding: 6px 18px; font-weight: 700; font-size: 16px; background: #fff;
     font-family: 'HosuCute', 'HosuBody', sans-serif;
     box-shadow: 3px 3px 0 rgba(32,40,43,.85);
   }
@@ -69,9 +71,9 @@
   /* 인트로 */
   .intro { text-align: center; padding: 18px 0 0; position: relative; }
   .intro .tags { display: flex; justify-content: space-between; padding: 0 4px; margin-bottom: 18px; }
-  .intro h1 { font-size: 44px; line-height: 1.18; letter-spacing: 1px; margin: 6px 0 2px; }
+  .intro h1 { font-size: 50px; line-height: 1.18; letter-spacing: 1px; margin: 6px 0 2px; }
   .intro h1 .em { color: var(--azure); }
-  .intro .subtitle { font-size: 14.5px; font-weight: 500; margin-bottom: 22px; }
+  .intro .subtitle { font-size: 16.5px; font-weight: 500; margin-bottom: 22px; }
   .polaroid {
     background: #fff; border: 2.5px solid var(--ink); border-radius: 14px;
     padding: 12px 12px 40px; box-shadow: 6px 7px 0 rgba(32,40,43,.85);
@@ -80,16 +82,16 @@
   .polaroid .ph { aspect-ratio: 3/4; border-radius: 8px; background: var(--sapphire); overflow: hidden;
     display: flex; align-items: center; justify-content: center; font-size: 42px; }
   .polaroid .ph img { width: 100%; height: 100%; object-fit: cover; }
-  .polaroid .cap { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 14px; }
+  .polaroid .cap { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 16px; }
   .dday-wrap { margin-top: 30px; }
-  .dday-wrap .dday { font-size: 30px; letter-spacing: 1px; }
-  .dday-wrap .date { font-size: 13.5px; font-weight: 500; margin-top: 2px; }
+  .dday-wrap .dday { font-size: 36px; letter-spacing: 1px; }
+  .dday-wrap .date { font-size: 15.5px; font-weight: 500; margin-top: 2px; }
 
   /* 구름 카드 (인사말) */
   .cloud { position: relative; margin: 0 6px; }
   .cloud svg.edge { display: block; width: 100%; }
-  .cloud .body { background: var(--sapphire); padding: 10px 26px 14px; text-align: center; position: relative; }
-  .cloud .body p { font-size: 14.5px; margin-bottom: 12px; }
+  .cloud .body { background: var(--sapphire); padding: 12px 26px 16px; text-align: center; position: relative; }
+  .cloud .body p { font-size: 16.5px; margin-bottom: 12px; }
 
   /* 우표 카드 (호수 소개) */
   .stamp {
@@ -98,12 +100,12 @@
     filter: drop-shadow(5px 6px 0 rgba(32,40,43,.4));
   }
   .stamp-in { border: 2px solid var(--azure); border-radius: 4px; padding: 22px 18px; background: var(--cream); }
-  .stamp-in .stamp-title { font-size: 26px; color: var(--azure); text-align: center; letter-spacing: 3px; margin-bottom: 14px; }
+  .stamp-in .stamp-title { font-size: 30px; color: var(--azure); text-align: center; letter-spacing: 3px; margin-bottom: 14px; }
   .row { display: flex; gap: 12px; padding: 12px 2px; border-bottom: 2px dashed #cabfa8; align-items: baseline; }
   .row:last-child { border-bottom: none; }
-  .row .no { color: var(--azure); font-weight: 700; font-size: 13px; flex: 0 0 24px; }
-  .row .k { color: var(--azure); font-weight: 700; font-size: 15px; flex: 0 0 88px; }
-  .row .v { font-size: 13.5px; flex: 1; }
+  .row .no { color: var(--azure); font-weight: 700; font-size: 14.5px; flex: 0 0 24px; }
+  .row .k { color: var(--azure); font-weight: 700; font-size: 17px; flex: 0 0 88px; }
+  .row .v { font-size: 15.5px; flex: 1; }
 
   /* 갤러리 */
   .gal { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 6px 20px;
@@ -118,7 +120,7 @@
   .gal .in { aspect-ratio: 3/4; border-radius: 6px; overflow: hidden; background: var(--sapphire);
     display: flex; align-items: center; justify-content: center; font-size: 30px; }
   .gal img { width: 100%; height: 100%; object-fit: cover; }
-  .hint { text-align: center; font-size: 12.5px; font-weight: 500; }
+  .hint { text-align: center; font-size: 14.5px; font-weight: 500; }
 
   /* 티켓 (초대 정보) */
   .ticket { position: relative; filter: drop-shadow(5px 6px 0 rgba(32,40,43,.5)); }
@@ -129,74 +131,74 @@
   .notch { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--page);
     border: 2.5px solid var(--ink); top: -16.5px; z-index: 2; }
   .notch.l { left: -17px; } .notch.r { right: -17px; }
-  .tk-top .big-date { font-size: 40px; color: var(--ink); line-height: 1.1; }
+  .tk-top .big-date { font-size: 46px; color: var(--ink); line-height: 1.1; }
   .tk-top .big-date .num { background: var(--pink); border: 2.5px solid var(--ink); border-radius: 12px;
     padding: 0 12px; display: inline-block; box-shadow: 3px 3px 0 rgba(32,40,43,.85); }
-  .tk-top .when { font-size: 14.5px; font-weight: 700; margin-top: 10px; }
+  .tk-top .when { font-size: 17px; font-weight: 700; margin-top: 10px; }
   .tk-bottom .where-tag { margin-bottom: 8px; }
-  .tk-bottom .place { font-size: 19px; font-weight: 700; }
-  .tk-bottom .addr { font-size: 13px; margin-bottom: 14px; }
+  .tk-bottom .place { font-size: 23px; font-weight: 700; }
+  .tk-bottom .addr { font-size: 15px; margin-bottom: 14px; }
   .map-row { display: flex; gap: 8px; }
   .map-btn { flex: 1; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; padding: 11px;
-    font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); text-align: center;
+    font-size: 16px; font-weight: 700; text-decoration: none; color: var(--ink); text-align: center;
     box-shadow: 3px 3px 0 rgba(32,40,43,.85); }
   .map-btn.azure { background: var(--azure); color: #fff; }
-  .sched { display: flex; justify-content: center; gap: 10px; font-size: 14px; margin-top: 4px; font-weight: 500; }
+  .sched { display: flex; justify-content: center; gap: 10px; font-size: 16px; margin-top: 4px; font-weight: 500; }
   .sched b { font-weight: 700; }
   .dress { margin-top: 16px; }
-  .dress .lab { font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 7px; }
+  .dress .lab { font-size: 13.5px; font-weight: 700; letter-spacing: 2px; margin-bottom: 7px; }
   .pill.black { background: #20282B; color: #fff; }
 
   /* 달력 */
   .cal { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: 18px 16px 14px;
     box-shadow: 5px 6px 0 rgba(32,40,43,.85); margin-bottom: 22px; }
-  .cal .cal-head { text-align: center; font-size: 20px; letter-spacing: 3px; margin-bottom: 10px; }
+  .cal .cal-head { text-align: center; font-size: 24px; letter-spacing: 3px; margin-bottom: 10px; }
   .cal table { width: 100%; border-collapse: collapse; text-align: center; }
-  .cal th { font-size: 11.5px; padding: 4px 0; color: #5c6b70; }
+  .cal th { font-size: 13px; padding: 4px 0; color: #5c6b70; }
   .cal th.sun, .cal td.sun { color: #E2646A; }
-  .cal td { font-size: 13.5px; font-weight: 500; padding: 5px 0; }
+  .cal td { font-size: 15.5px; font-weight: 500; padding: 5px 0; }
   .cal td .hit { display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 50%; background: var(--azure); color: #fff;
     font-weight: 700; border: 2px solid var(--ink); box-shadow: 2px 2px 0 rgba(32,40,43,.85); }
-  .cal .cal-note { text-align: center; font-size: 11.5px; font-weight: 500; color: #5c6b70; margin-top: 8px; }
+  .cal .cal-note { text-align: center; font-size: 13.5px; font-weight: 500; color: #5c6b70; margin-top: 8px; }
 
   /* 투표 */
   .poll h3 { font-size: 21px; text-align: center; margin-bottom: 4px; }
-  .card h3 { font-size: 21px; text-align: center; margin-bottom: 4px; }
-  .card .desc { font-size: 12.5px; text-align: center; font-weight: 500; color: #5c6b70; margin-bottom: 16px; }
+  .card h3 { font-size: 25px; text-align: center; margin-bottom: 4px; }
+  .card .desc { font-size: 14.5px; text-align: center; font-weight: 500; color: #5c6b70; margin-bottom: 16px; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opt { border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; padding: 12px 6px;
-    font-size: 13.5px; font-weight: 700; text-align: center; cursor: pointer; line-height: 1.4;
+    font-size: 15.5px; font-weight: 700; text-align: center; cursor: pointer; line-height: 1.4;
     box-shadow: 3px 3px 0 rgba(32,40,43,.85); transition: transform .1s; }
-  .opt small { font-weight: 500; font-size: 11px; color: #5c6b70; }
+  .opt small { font-weight: 500; font-size: 13px; color: #5c6b70; }
   .opt:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 rgba(32,40,43,.85); }
   .opt.sel { background: var(--azure); color: #fff; }
   .opt.sel small { color: #e8fbff; }
   .name-input { width: 100%; border: 2.5px solid var(--ink); border-radius: 12px; padding: 14px;
-    font-size: 15px; font-family: inherit; background: #fff; margin-bottom: 12px;
+    font-size: 17px; font-family: inherit; background: #fff; margin-bottom: 12px;
     box-shadow: 3px 3px 0 rgba(32,40,43,.85); }
   .submit-btn { width: 100%; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--pink);
-    padding: 15px; font-size: 17px; font-weight: 700; font-family: inherit; cursor: pointer;
+    padding: 16px; font-size: 19px; font-weight: 700; font-family: inherit; cursor: pointer;
     box-shadow: 4px 4px 0 rgba(32,40,43,.85); }
   .submit-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 rgba(32,40,43,.85); }
   .submit-btn:disabled { background: #ddd6c8; }
-  .vote-msg { text-align: center; font-size: 13px; font-weight: 500; margin-top: 12px; }
+  .vote-msg { text-align: center; font-size: 15px; font-weight: 500; margin-top: 12px; }
 
   /* 푸터/결과 */
   .footer { text-align: center; padding: 44px 8px 10px; }
-  .footer .thanks { font-size: 15px; margin-bottom: 26px; }
+  .footer .thanks { font-size: 17.5px; margin-bottom: 26px; }
   .result-btn { background: #fff; border: 2px solid var(--ink); border-radius: 999px; opacity: .75;
-    padding: 8px 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
   #results { text-align: left; margin-top: 20px; display: none; }
   .res-poll { background: var(--cream); border: 2.5px solid var(--ink); border-radius: 16px;
     padding: 18px 16px; margin-bottom: 14px; box-shadow: 4px 4px 0 rgba(32,40,43,.85); }
-  .res-poll h4 { font-size: 15px; margin-bottom: 12px; }
-  .bar-row { margin-bottom: 10px; font-size: 13px; }
+  .res-poll h4 { font-size: 17px; margin-bottom: 12px; }
+  .bar-row { margin-bottom: 10px; font-size: 15px; }
   .bar-label { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 700; }
   .bar-bg { background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; height: 16px; overflow: hidden; }
   .bar-fill { background: var(--azure); height: 100%; min-width: 3px; }
-  .bar-names { font-size: 11px; color: #5c6b70; margin-top: 2px; }
-  .demo-note { font-size: 11.5px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px;
+  .bar-names { font-size: 12.5px; color: #5c6b70; margin-top: 2px; }
+  .demo-note { font-size: 13.5px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px;
     padding: 8px 12px; margin-bottom: 12px; font-weight: 500; }
   h2.sec { text-align: center; margin-bottom: 18px; }
 </style>
@@ -210,21 +212,21 @@
     <span class="pill mint rot-l">우리의 첫 생일잔치</span>
     <span class="pill yellow rot-r">놀러 오세요!</span>
   </div>
-  <img class="sticker" src="sticker_pack_05_05.svg" alt="" style="width:82px; top:66px; left:-12px; transform:rotate(-14deg)">
-  <img class="sticker" src="sticker_pack_05_09.svg" alt="" style="width:78px; top:58px; right:-10px; transform:rotate(12deg)">
+  <img class="sticker" src="sticker_pack_05_05.png" alt="" style="width:82px; top:66px; left:-12px; transform:rotate(-14deg)">
+  <img class="sticker" src="sticker_pack_05_09.png" alt="" style="width:78px; top:58px; right:-10px; transform:rotate(12deg)">
   <h1 class="display">한호수<br><span class="em">첫돌</span>이에요.</h1>
   <div class="subtitle">2025.8.6 오후 1시, 3.4kg으로 만난 아이가<br>벌써 한 살이 됩니다</div>
 
   <div class="polaroid">
     <div class="ph"><img id="intro-photo" src="main.jpg" alt="호수" onerror="this.style.display='none'"></div>
     <div class="cap serif">우리의 가장 행복했던 365일</div>
-    <img class="sticker" src="sticker_pack_05_06.svg" alt="" style="width:104px; top:-40px; right:-28px; transform:rotate(14deg)">
-    <img class="sticker" src="sticker_pack_05_01.svg" alt="" style="width:96px; bottom:-24px; left:-32px; transform:rotate(-8deg)">
+    <img class="sticker" src="sticker_pack_05_06.png" alt="" style="width:104px; top:-40px; right:-28px; transform:rotate(14deg)">
+    <img class="sticker" src="sticker_pack_05_01.png" alt="" style="width:96px; bottom:-24px; left:-32px; transform:rotate(-8deg)">
   </div>
 
   <div class="dday-wrap" style="position:relative; display:inline-block; padding:0 46px">
-    <img class="sticker" src="sticker_pack_05_17.svg" alt="" style="width:64px; top:-10px; right:-20px; transform:rotate(16deg)">
-    <img class="sticker" src="sticker_pack_05_13.svg" alt="" style="width:58px; bottom:-8px; left:-18px; transform:rotate(-12deg)">
+    <img class="sticker" src="sticker_pack_05_17.png" alt="" style="width:64px; top:-10px; right:-20px; transform:rotate(16deg)">
+    <img class="sticker" src="sticker_pack_05_13.png" alt="" style="width:58px; bottom:-8px; left:-18px; transform:rotate(-12deg)">
     <div class="dday display" id="dday">D-DAY</div>
     <div class="date" id="dday-date"></div>
   </div>
@@ -236,7 +238,7 @@
 <section>
   <h2 class="sec"><span class="pill rot-l">초대의 말</span></h2>
   <div class="cloud">
-    <img class="sticker" src="sticker_pack_05_03.svg" alt="" style="width:88px; top:-38px; right:-10px; transform:rotate(12deg)">
+    <img class="sticker" src="sticker_pack_05_03.png" alt="" style="width:88px; top:-38px; right:-10px; transform:rotate(12deg)">
     <svg class="edge" viewBox="0 0 460 46" preserveAspectRatio="none">
       <circle cx="46" cy="46" r="46" fill="#8CDBED"/><circle cx="138" cy="46" r="46" fill="#8CDBED"/>
       <circle cx="230" cy="46" r="46" fill="#8CDBED"/><circle cx="322" cy="46" r="46" fill="#8CDBED"/>
@@ -260,8 +262,8 @@
 
 <!-- ③ 호수 소개 (우표 카드) -->
 <section style="position:relative">
-  <img class="sticker" src="sticker_pack_05_08.svg" alt="" style="width:94px; top:-44px; right:-4px; transform:rotate(10deg)">
-  <img class="sticker" src="sticker_pack_05_14.svg" alt="" style="width:80px; bottom:-34px; left:-8px; transform:rotate(-10deg)">
+  <img class="sticker" src="sticker_pack_05_08.png" alt="" style="width:94px; top:-44px; right:-4px; transform:rotate(10deg)">
+  <img class="sticker" src="sticker_pack_05_14.png" alt="" style="width:80px; bottom:-34px; left:-8px; transform:rotate(-10deg)">
   <div class="stamp">
     <div class="stamp-in">
       <div class="stamp-title display">ABOUT 호수</div>
@@ -280,7 +282,7 @@
 
 <!-- ④ 성장 갤러리 -->
 <section style="position:relative">
-  <img class="sticker" src="sticker_pack_05_11.svg" alt="" style="width:90px; top:-46px; right:0; transform:rotate(10deg)">
+  <img class="sticker" src="sticker_pack_05_11.png" alt="" style="width:90px; top:-46px; right:0; transform:rotate(10deg)">
   <h2 class="sec"><span class="pill pink rot-r">호수의 365일</span></h2>
   <div class="gal" id="gal"></div>
   <div class="hint">← 옆으로 넘겨보세요 →</div>
@@ -293,7 +295,7 @@
   <h2 class="sec"><span class="pill yellow rot-l">언제, 어디서?</span></h2>
 
   <div class="cal" style="position:relative">
-    <img class="sticker" src="sticker_pack_05_15.svg" alt="" style="width:76px; top:-34px; right:-16px; transform:rotate(14deg)">
+    <img class="sticker" src="sticker_pack_05_15.png" alt="" style="width:76px; top:-34px; right:-16px; transform:rotate(14deg)">
     <div class="cal-head display">JULY 2026</div>
     <table>
       <tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
@@ -307,9 +309,9 @@
   </div>
 
   <div class="ticket">
-    <img class="sticker" src="sticker_pack_05_12.svg" alt="" style="width:96px; top:-42px; left:-20px; transform:rotate(-12deg)">
+    <img class="sticker" src="sticker_pack_05_12.png" alt="" style="width:96px; top:-42px; left:-20px; transform:rotate(-12deg)">
     <div class="tk-top">
-      <div style="font-size:13px; font-weight:700; letter-spacing:3px; margin-bottom:10px">HOSU'S 1st BIRTHDAY</div>
+      <div style="font-size:15px; font-weight:700; letter-spacing:3px; margin-bottom:10px">HOSU'S 1st BIRTHDAY</div>
       <div class="big-date display"><span class="num" id="date-num">7/27</span></div>
       <div class="when" id="party-date-text">2026년 7월 27일 (월) 낮 12시</div>
       <div class="sched"><span>📸 <b>10:00</b> 스냅 촬영 시작</span><span>🎂 <b>12:00</b> 돌잔치</span></div>
@@ -327,7 +329,7 @@
         <a class="map-btn azure" href="#" id="map-kakao">카카오맵 🗺️</a>
         <a class="map-btn" href="#" id="map-naver">네이버지도</a>
       </div>
-      <img class="sticker" src="sticker_pack_05_18.svg" alt="" style="width:86px; bottom:-38px; right:-20px; transform:rotate(8deg)">
+      <img class="sticker" src="sticker_pack_05_18.png" alt="" style="width:86px; bottom:-38px; right:-20px; transform:rotate(8deg)">
     </div>
   </div>
 </section>
@@ -339,7 +341,7 @@
   <h2 class="sec"><span class="pill mint rot-r">참여 이벤트</span></h2>
 
   <div class="card" style="margin-bottom:22px">
-    <img class="sticker" src="sticker_pack_05_07.svg" alt="" style="width:84px; top:-38px; left:-20px; transform:rotate(-12deg)">
+    <img class="sticker" src="sticker_pack_05_07.png" alt="" style="width:84px; top:-38px; left:-20px; transform:rotate(-12deg)">
     <h3 class="display">🎯 돌잡이, 뭘 잡을까?</h3>
     <div class="desc">결과는 돌잔치 당일 돌잡이 직전에 공개!</div>
     <div class="opts" id="poll1">
@@ -355,7 +357,7 @@
   </div>
 
   <div class="card">
-    <img class="sticker" src="sticker_pack_05_19.svg" alt="" style="width:80px; bottom:-36px; right:-18px; transform:rotate(10deg)">
+    <img class="sticker" src="sticker_pack_05_19.png" alt="" style="width:80px; bottom:-36px; right:-18px; transform:rotate(10deg)">
     <input class="name-input" id="voter-name" type="text" placeholder="성함을 입력해주세요 (예: 이모 ○○○)" maxlength="20">
     <button class="submit-btn" id="submit-vote">투표하기 ✓</button>
     <div class="vote-msg" id="vote-msg"></div>
@@ -364,7 +366,7 @@
 
 <!-- ⑧ 푸터 + 결과 -->
 <div class="footer">
-  <img src="sticker_pack_05_16.svg" alt="" style="width:118px; margin-bottom:10px">
+  <img src="sticker_pack_05_16.png" alt="" style="width:118px; margin-bottom:10px">
   <div class="thanks serif"><i>와주시는 것만으로<br>호수에게 큰 선물입니다 💙</i></div>
   <button class="result-btn" id="show-results">투표 결과 보기 (주최자용)</button>
   <div id="results"></div>
@@ -380,7 +382,7 @@ const CONFIG = {
   DATE_NUM: "7/27",
   KAKAO_MAP_URL: "https://map.kakao.com/?q=%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%AA%A8%EC%97%90%EA%B8%B0",
   NAVER_MAP_URL: "https://map.naver.com/p/search/%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%AA%A8%EC%97%90%EA%B8%B0",
-  SCRIPT_URL: "",                       // TODO: 구글 Apps Script 웹앱 URL (없으면 데모 모드)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwLAlOzkAp5Ke_JFUPHiHoA02G0IbXrlSXOavn3zUX6wNCJZMlzVyujOpY-GI-wuNxk/exec",
   RESULT_PASSWORD: "9999"
 };
 /* ═════════════════════════════════ */
